@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un compte | Sam Dev</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f172a;
+    }
+
+    .container{
+      width:400px;
+      background:#111827;
+      padding:40px;
+      border-radius:25px;
+      color:white;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:10px;
+      color:#ff003c;
+    }
+
+    p{
+      text-align:center;
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      background:#1e293b;
+      color:white;
+    }
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#ff003c;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .bottom{
+      margin-top:20px;
+      text-align:center;
+      color:#cbd5e1;
+    }
+
+    .bottom a{
+      color:#ff003c;
+      text-decoration:none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Créer un compte</h1>
+
+    <p>Inscrivez-vous pour accéder au portfolio</p>
+
+    <form onsubmit="register(event)">
+
+      <div class="input-box">
+        <input type="text" placeholder="Nom complet" required>
+      </div>
+
+      <div class="input-box">
+        <input type="email" placeholder="Adresse email" required>
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Mot de passe" required>
+      </div>
+<input type="file" id="photo" accept="image/*" required>
+      <button class="btn">
+        S'inscrire
+      </button>
+
+    </form>
+
+    <div class="bottom">
+      Déjà un compte ?
+      <a href="login.html">Connexion</a>
+    </div>
+
+  </div>
+<h2>Visiteurs</h2>
+
+<div id="visiteurs"></div>
+
+<script>
+const form = document.getElementById("form");
+const visiteurs = document.getElementById("visiteurs");
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function afficherUsers(){
+    visiteurs.innerHTML = "";
+
+    users.forEach(user => {
+        visiteurs.innerHTML += `
+        <div class="carte">
+            <img src="${user.photo}">
+            <h3>${user.nom}</h3>
+        </div>
+        `;
+    });
+}
+
+afficherUsers();
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value;
+    const file = document.getElementById("photo").files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(){
+        const user = {
+            nom: nom,
+            photo: reader.result
+        };
+
+        users.push(user);
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        afficherUsers();
+
+        form.reset();
+    }
+
+    reader.readAsDataURL(file);
+});
+</script>
+<script>
+
+document.getElementById("nomVisiteur").innerHTML =
+localStorage.getItem("nom");
+
+document.getElementById("emailVisiteur").innerHTML =
+localStorage.getItem("email");
+
+document.getElementById("photoVisiteur").src =
+localStorage.getItem("photo");
+// ICI
+window.location.href='accueil.html';
+
+reader.readAsDataURL(photo);
+</script>
+
+  <script>
+
+    function register(event){
+
+      event.preventDefault();
+
+      alert("Compte créé avec succès ✅");
+
+      window.location.href = "Accueil.html";
+
+    }
+
+document.getElementById("nomVisiteur").innerHTML =
+localStorage.getItem("nom");
+
+document.getElementById("emailVisiteur").innerHTML =
+localStorage.getItem("email");
+
+document.getElementById("photoVisiteur").src =
+localStorage.getItem("photo");
+  </script>
+  
+</body>
+</html>

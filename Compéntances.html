@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compétences | Sam Dev</title>
+
+<link href="c:\xampp\htdocs\samdev\Image\télécharger.jpg" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#040816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* VIDEO BACKGROUND */
+
+.hero{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero video{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.72);
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:999;
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:#00e5ff;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#00e5ff;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:75px;
+    font-weight:800;
+    line-height:1.1;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero-content h1 span{
+    color:#00e5ff;
+}
+
+.hero-content p{
+    margin-top:25px;
+    max-width:800px;
+    color:#d0d0d0;
+    line-height:1.8;
+    font-size:18px;
+    animation:fadeUp 2s ease;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:#00e5ff;
+    color:#000;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 30px #00e5ff;
+}
+
+.btn-dark{
+    border:2px solid #00e5ff;
+    color:#00e5ff;
+}
+
+.btn-dark:hover{
+    background:#00e5ff;
+    color:black;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:50px;
+    color:#00e5ff;
+    margin-bottom:60px;
+}
+
+/* SKILLS */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.skill-box{
+    background:#0e1630;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.skill-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(0,229,255,0.25);
+}
+
+.skill-box img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.skill-content{
+    padding:25px;
+}
+
+.skill-content h3{
+    margin-bottom:15px;
+    color:#00e5ff;
+    font-size:24px;
+}
+
+.skill-content p{
+    color:#cccccc;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* PROGRESS BAR */
+
+.progress-area{
+    margin-top:20px;
+}
+
+.progress-box{
+    margin-bottom:25px;
+}
+
+.progress-box h4{
+    margin-bottom:10px;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#1b2448;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:#00e5ff;
+    border-radius:50px;
+}
+
+/* VIDEO SECTION */
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.video-box{
+    background:#0e1630;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.video-box video{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.video-box h3{
+    padding:20px;
+    color:#00e5ff;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin-top:20px;
+    color:#d0d0d0;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px;
+    background:#02040f;
+    border-top:1px solid rgba(255,255,255,0.08);
+    color:#aaaaaa;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero-content h1{
+        font-size:45px;
+    }
+
+    .hero-content p{
+        font-size:15px;
+    }
+
+    .section-title{
+        font-size:35px;
+    }
+
+}
+.imgo{
+      opacity: 0.3;
+ transition: 0.3s;
+ }    
+ .img:hover{
+    opacity: 1;
+  }   
+  
+/* BOX */
+.box{
+    background:rgb(7, 20, 71);
+    width:350px;
+    margin:auto;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,0,0,0.3);
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(6, 240, 6, 0.8);
+}
+
+/* TITRE */
+h2{
+    color:rgb(230, 229, 237);
+    font-size:14px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+/* IMAGE */
+.photo{
+    width:px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid rgb(11, 11, 247);
+
+    animation:float 4s ease-in-out infinite;
+
+    transition:0.5s;
+}
+
+/* EFFET HOVER */
+.photo:hover{
+    transform:scale(1.1) rotate(5deg);
+    box-shadow:0 0 40px rgb(231, 240, 231);
+}
+
+/* TEXTE */
+p{
+    margin-top:10px;
+    color:#e9f1f1;
+    line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+                      
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+        <source src="https://cdn.coverr.co/videos/coverr-working-on-a-computer-1564052434080?download=1080p" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+      
+<title>Menu Sam Dev</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    min-height:100vh;
+    color:white;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    height:80px;
+    padding:0 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter:blur(10px);
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:#00e5ff;
+    letter-spacing:2px;
+}
+
+/* MENU ICON */
+
+.menu-btn{
+    width:45px;
+    height:45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:7px;
+    cursor:pointer;
+    z-index:1001;
+}
+
+.menu-btn span{
+    width:100%;
+    height:4px;
+    background:#00e5ff;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+/* ANIMATION */
+
+.menu-btn.active span:nth-child(1){
+    transform:rotate(45deg) translate(8px,8px);
+}
+
+.menu-btn.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-btn.active span:nth-child(3){
+    transform:rotate(-45deg) translate(7px,-7px);
+}
+
+/* MENU */
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:300px;
+    height:100vh;
+    background:#0d1328;
+    backdrop-filter:blur(15px);
+    padding-top:120px;
+    transition:0.5s ease;
+    z-index:999;
+    box-shadow:-5px 0 25px rgba(0,0,0,0.5);
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+.mobile-menu ul{
+    list-style:none;
+}
+
+.mobile-menu ul li{
+    margin:25px 0;
+    text-align:center;
+}
+
+.mobile-menu ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:600;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.mobile-menu ul li a:hover{
+    color:#00e5ff;
+    transform:translateX(10px);
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#00e5ff;
+}
+
+.hero p{
+    max-width:700px;
+    color:#cccccc;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+ <div class="logo">SAM DEV</div>
+
+    <!-- BUTTON -->
+
+    <div class="menu-btn" id="menuBtn">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</nav>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu">
+<div class="logo">SAM DEV</div>
+
+        <div class="menu">
+
+     <div class="logo">   <a href="Accueil.html">Accueil</a></div>
+        <div class="logo"><a href="Compéntances.html">Compéntance</a></div>
+       <div class="logo"> <a href="A propos.html">À propos</a></div>
+        <div class="logo"><a href="project.html">Projets</a></div>
+        <div class="logo"><a href="contact.html">Contact</a></div>
+      </div>
+    </nav>
+ <!-- HERO CONTENT -->
+
+    <div class="hero-content">
+
+        <h1>
+            Bienvenue sur les <span>Compéntance</span><br>
+            de Sam Dev
+        </h1>
+
+       <p>
+            Développeur web moderne spécialisé dans la création de sites vitrines,
+            portfolios premium, interfaces responsives et animations professionnelles.
+        </p>
+
+        <div class="buttons">
+            <a href="#competences" class="btn btn-primary">Explorer</a>
+            <a href="#videos" class="btn btn-dark">Mes vidéos</a>
+        </div>
+
+</div>
+
+
+
+  
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.onclick = () => {
+
+    menuBtn.classList.toggle("active");
+    mobileMenu.classList.toggle("active");
+
+}
+
+</script>
+
+
+   
+
+     
+    </div>
+
+</div>
+</h3>
+  <span class="text-[#0074D9] dark:text-bleu-500">Sam</span><span class="text-slate-800 dark:text-black">Déve</span><span class="text-[#F39C12]">loppeur</span> <span class="text-slate-400 dark:text-slate-500">Web</span>
+             <div class="box">
+<marquee direction="left"><h2>Sam Dev</h2></marquee>
+    
+
+    <img src="c:\xampp\htdocs\samdev\Image\6abb7d0a-8c34-4e5d-9dd4-455b25bff8f0 (1).jpg" class="photo">
+    
+<h2>   Développeur web spécialisé dans la création de sites modernes.  
+        J’aide les particuliers, artistes et entreprises à avoir une présence digitale forte et professionnelle.</h2></marquee>
+
+        
+    </p>
+
+</div>
+
+<!-- COMPETENCES -->
+
+<section id="competences">
+
+    <h2 class="section-title">Mes Compétences</h2>
+
+    <div class="skills">
+
+        <div class="skill-box">
+
+            <img src="c:\xampp\htdocs\samdev\Image\télécharger.jpg" alt="">
+
+            <div class="skill-content">
+
+                <h3>HTML5 / CSS3</h3>
+
+                <p>
+                    Création de sites modernes, responsives, élégants et ultra fluides
+                    avec animations avancées.
+                </p>
+
+                <div class="progress-area">
+
+                    <div class="progress-box">
+                        <h4>HTML5</h4>
+                        <div class="progress">
+                            <span style="width:95%"></span>
+                        </div>
+                    </div>
+
+                    <div class="progress-box">
+                        <h4>CSS3</h4>
+                        <div class="progress">
+                            <span style="width:90%"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="skill-box">
+
+            <img src="c:\xampp\htdocs\samdev\Image\642771526_4324414657814775_8651326567100494935_n.jpg" alt="">
+
+            <div class="skill-content">
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    Développement d’interfaces dynamiques et interactives
+                    avec animations modernes et effets premium.
+                </p>
+
+                <div class="progress-area">
+
+                    <div class="progress-box">
+                        <h4>JavaScript</h4>
+                        <div class="progress">
+                            <span style="width:85%"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="skill-box">
+
+            <img src="c:\xampp\htdocs\samdev\Image\KVIV1374.PNG" alt="">
+
+            <div class="skill-content">
+
+                <h3>UI / UX Design</h3>
+
+                <p>
+                    Design futuriste, mobile friendly, style TikTok,
+                    Instagram et portfolio premium.
+                </p>
+
+                <div class="progress-area">
+
+                    <div class="progress-box">
+                        <h4>Design UI</h4>
+                        <div class="progress">
+                            <span style="width:88%"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VIDEOS -->
+
+<section id="videos">
+
+    <h2 class="section-title">Mes Vidéos</h2>
+
+    <div class="video-grid">
+
+        <div class="video-box">
+
+            <video controls poster="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+                <source src="c:\xampp\htdocs\samdev\Image\aeecbf3c-64f8-482b-8aaa-c35ded6e18d6.mp4" type="video/mp4">
+            </video>
+
+            <h3>Présentation Développeur</h3>
+
+        </div>
+
+        <div class="video-box">
+
+            <video controls poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+                <source src="c:\xampp\htdocs\samdev\Image\aeacf4c9-c85e-4013-b374-e75cfb0aeed3 (1).mp4" type="video/mp4">
+            </video>
+
+            <h3>Animation UI Moderne</h3>
+
+        </div>
+
+        <div class="video-box">
+
+            <video controls poster="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1200&auto=format&fit=crop">
+                <source src="c:\xampp\htdocs\samdev\Image\c49f5fb4-e449-47f9-b0f6-8ae7742b3f70.mp4" type="video/mp4">
+            </video>
+
+            <h3>Création Portfolio Premium</h3>
+
+        </div>
+
+    </div>
+
+            
+              <p>💻</p>
+             <h2> <h2>Développeur web / Créateur de site moderne</h2>
+
+</section>
+</section> <img src="c:\xampp\htdocs\samdev\Image\IMG_E6870.JPG" width="300" >
+
+                               📲      <section class="projects">
+<h2>Je suis SamDev,développeur web passionné basé à kinshasa.
+    je crée des sites modernes,Rapides et pofessionnels pour aider les marques, artistes et entrepreunneurs à exister sur intyernet
+    Je travaille avec une vision internationale.
+    
+    <div class="card">
+   
+    <h3>Site Vitrine</h3>
+  </div>
+  <section class="hero">
+
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="c:\xampp\htdocs\samdev\Image\KQPI1410.MP4" type="video/MP4">
+      </video>
+
+      <div class="content">
+        <h1>SAM/DEV</h1>
+        <marquee direction="rith"><h3>Plus qu'un développeur, une vision.</h3></marquee>
+
+      </div>
+    </section>
+        </section>
+             
+<div class="visiteur">
+
+<img id="photoVisiteur">
+
+<h2 id="nomVisiteur"></h2>
+
+<p id="emailVisiteur"></p>
+
+</div>
+   <!-- Section Pub / Contenu additionnel -->
+        <section class="section bg-gray-100 dark:bg-gray-800">
+            <div class="container">
+                <div class="grid grid-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-3">💻 Qui est Sam/Dev web ?</h3>
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                            <li>🧑‍💻 Développeur web passionné, je transforme des idées en expériences digitales moderne</li>
+                            <li>✓ Je suis passioné par la technologie et la création digitale</li>
+                            <li>✓ Fondateur de sam'Evangile,j'utilise le digital comme un outil</li>
+                            <li> pour trasmettre la foi et la creativité.</li>
+                            <li>✓ Création de site web , design moderne💻 </li>
+                            <li>✓ application mobile📲 </li>
+                            <li>✓ projets pour des artistes🎵</li>
+                        </ul>
+                    </div>
+                    
+<img src="c:\xampp\htdocs\samdev\Image\IMG_6892.JPG" class="photo">
+<img src="c:\xampp\htdocs\samdev\Image\MIPAC MINISTRY.jpeg" class="photo">
+<img src="c:\xampp\htdocs\samdev\Image\télécharger.jpg" class="photo">
+<img src="c:\xampp\htdocs\samdev\Image\ce50c045-e2ae-4ed9-9c86-63e787342200.jpg" class="photo">
+
+                           </section>
+</section> <img src="c:\xampp\htdocs\samdev\Image\SMKW7650.PNG" width="300" >
+
+                               📲     
+                    <section id="ENTERprise">
+            <h2>Appuiyer ici pour voir ma chaîne👇</h2>
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-3">📱<button class="btn" onclick="scrollToProjects()"> <div><a href="https://whatsapp.com/channel/0029VbC9R8mDzgTEWeCD1x32" target="_blank">Rejoignez ma chaîne WhatsApp !</a> <div></button></h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">
+                    Entrez en Contact avec SamDev pour une expérience optimale.
+                            profitez maintenant !
+                             <section id="cotact">
+          
+
+                </div>
+            </div>
+        </section>
+    </main>
+     <h3>Résaux sociaux</h3>
+     <img src="Image/CEPLE6599.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+      <img src="Image/EHWXE2574.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+       <img src="Image/ADZTE6739.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+        <img src="Image/IJTSE7554.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+         <img src="Image/JQGFE6697.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+           <img src="Image/PRTIE9732.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+            <img src="c:\xampp\htdocs\samdev\Image\AEUPE0856.JPG" width="50" alt="site Samévangile inspiration chrétienne">
+           <img src="c:\xampp\htdocs\samdev\Image\VZXAE7999.JPG" width="50" alt="site Samévangile inspiration chrétienne">
+
+        <div class="menu">
+
+     <div class="logo">   <a href="Accueil.html">Accueil</a></div>
+        <div class="logo"><a href="Compéntances.html">Compéntance</a></div>
+       <div class="logo"> <a href="A propos.html">À propos</a></div>
+        <div class="logo"><a href="project.html">Projets</a></div>
+        <div class="logo"><a href="contact.html">Contact</a></div>
+      </div>
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <p>Email : ilungasamuel919@gmail.com</p>
+
+    <div class="buttons">
+        <a href="https://wa.me/243000000000" class="btn btn-primary">
+            WhatsApp
+        </a>
+        
+                        </p>
+                        <button id="install-pwa" class="btn btn-primary hidden">
+                            📲 Mon num: 0808059485
+                        </button>
+                    </div>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 Sam Dev — Portfolio Professionnel
+</footer>
+
+</body>
+</html>

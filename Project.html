@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mes Projets | Sam Dev</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* NAVBAR */
+
+    header{
+      width:100%;
+      padding:20px 8%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(15px);
+      background:rgba(15,23,42,0.7);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#ff003c;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .menu a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      left:0;
+      bottom:-6px;
+      background:#ff003c;
+      transition:0.3s;
+    }
+
+    .menu a:hover::after{
+      width:100%;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:70vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 8% 50px;
+      background:
+      linear-
+      url('c:\xampp\htdocs\samdev\Image\aeecbf3c-64f8-482b-8aaa-c35ded6e18d6.mp4') center/cover;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      margin-bottom:20px;
+      animation:fadeDown 1s ease;
+    }
+
+    .hero-content p{
+      max-width:700px;
+      margin:auto;
+      color:#d1d5db;
+      line-height:1.8;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:15px 35px;
+      background:#ff003c;
+      color:white;
+      border-radius:50px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 30px rgba(255,0,60,0.4);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .title h2{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#94a3b8;
+    }
+
+    /* PROJECTS */
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:#111827;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.06);
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:7px 15px;
+      border-radius:30px;
+      background:#ff003c;
+      font-size:12px;
+      margin-bottom:15px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:15px;
+    }
+
+    .btn{
+      flex:1;
+      text-align:center;
+      padding:12px;
+      border-radius:10px;
+      transition:0.3s;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .live{
+      background:#ff003c;
+      color:white;
+    }
+
+    .github{
+      border:1px solid #334155;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* STATS */
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .stat-box{
+      background:#111827;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px);
+    }
+
+    .stat-box h3{
+      font-size:45px;
+      color:#ff003c;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:#cbd5e1;
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+      background:linear-gradient(135deg,#ff003c,#7f1d1d);
+      border-radius:30px;
+      padding:80px 30px;
+    }
+
+    .cta h2{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .cta a{
+      display:inline-block;
+      padding:15px 40px;
+      background:white;
+      color:#111827;
+      border-radius:50px;
+      font-weight:700;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px 8%;
+      text-align:center;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.05);
+      margin-top:80px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .menu{
+        display:none;
+      }
+
+      .title h2{
+        font-size:35px;
+      }
+
+      .cta h2{
+        font-size:35px;
+      }
+
+    }
+
+    .btn:hover {
+      background: rgb(220, 224, 224);
+    }
+     .hero{
+   position: relative;
+   height: 100vh;
+   overflow: hidden;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.bg-video{
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   z-index: -1;
+}
+
+.content{
+   color: rgb(20, 218, 155);
+   text-align: center;
+   z-index: 1;
+}
+
+  </style>
+</head>
+<script>
+
+const hamburger = document.getElementById("hamburger");
+
+const menu = document.getElementById("menu");
+
+hamburger.onclick = () => {
+
+    hamburger.classList.toggle("active");
+
+    menu.classList.toggle("active");
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+        
+    </style>
+  </style>
+</head>
+
+   
+     
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <nav>
+      <div class="logo">SAM DEV</div>
+
+      
+        ><a href="Accueil.html">Accueil</a>
+       >  <a href="Compéntances.html">Compéntance</a>
+     ><a href="A propos.html">À propos</a>
+       ><a href="project.html">Projets</a>
+         ><a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+        
+              
+ 
+  <!-- HERO -->
+
+
+    
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+            Bienvenue sur les <span>Project</span><br>
+            de Sam Dev
+        </h1>
+   
+
+
+      <a href="#projects" class="hero-btn">Voir les projets</a>
+    </div>
+  </section>
+<marquee direction="left"><h2>Sam Dev</h2></marquee>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <div class="title">
+      <h2>Projets Premium</h2>
+      <p>Quelques créations professionnelles réalisées récemment</p>
+    </div>
+  
+  
+
+    <div class="projects">
+
+      <!-- CARD -->
+ <h3 style="color:#0fd8fb;">
+         
+                Sam  Dev , Votre Partenaire idéal pour votre succés en ligne🧑‍💻
+
+  </h3>
+      <div class="card">
+        <img src="Image/ce50c045-e2ae-4ed9-9c86-63e787342200.jpg">
+
+        <div class="card-content">
+
+          <span class="tag">SITE BUSINESS</span>
+
+          <h3>Dashboard Entreprise</h3>
+
+          <p>
+            Plateforme moderne de gestion avec statistiques,
+            tableau analytique, système de facturation et espace administrateur.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+        <img src="Image/642771526_4324414657814775_8651326567100494935_n.jpg">
+
+        <div class="card-content">
+
+          <span class="tag">PORTFOLIO</span>
+
+          <h3>Portfolio Développeur</h3>
+
+          <p>
+            Portfolio ultra moderne avec animations,
+            responsive design, dark mode et présentation dynamique.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+     
+<div class="visiteur">
+
+<img id="photoVisiteur">
+
+<h2 id="nomVisiteur"></h2>
+
+<p id="emailVisiteur"></p>
+
+</div>
+      <!-- CARD -->
+
+      <div class="card">
+        <img src="Image/télécharger (1).jpg">
+
+        <div class="card-content">
+
+          <span class="tag">E-COMMERCE</span>
+
+          <h3>Boutique en Ligne</h3>
+
+          <p>
+            Site e-commerce complet avec panier,
+            paiement sécurisé, catalogue produits et gestion clients.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+        <img src="Image/VZXAE7999.JPG">
+
+        <div class="card-content">
+
+          <span class="tag">APPLICATION</span>
+
+          <h3>Application Mobile UI</h3>
+
+          <p>
+            Interface mobile professionnelle conçue
+            pour startup technologique et expérience utilisateur premium.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+        <img src="Image/SMKW7650.PNG">
+
+        <div class="card-content">
+
+          <span class="tag">FORMATION</span>
+
+          <h3>Plateforme de Cours</h3>
+
+          <p>
+            Système d’apprentissage en ligne avec vidéos,
+            espace étudiant et gestion des formations numériques.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+        <img src="Image/IMG_E6870.JPG">
+
+        <div class="card-content">
+
+          <span class="tag">UI / UX</span>
+
+          <h3>Landing Page Startup</h3>
+
+          <p>
+            Landing page professionnelle optimisée
+            pour marketing digital et conversion client.
+          </p>
+
+          <div class="buttons">
+            <a href="#" class="btn live">Live Demo</a>
+            <a href="#" class="btn github">Github</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+                  <video autoplay muted loop playsinline class="bg-video">
+        <source src="c:\xampp\htdocs\samdev\Image\aeecbf3c-64f8-482b-8aaa-c35ded6e18d6.mp4" width="5" type="video/MP4">
+      </video>
+  <!-- STATS -->
+
+  <section>
+
+    <div class="title">
+      <h2>Mes Statistiques</h2>
+      <p>Quelques chiffres concernant mon activité</p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h3>50+</h3>
+        <p>Projets réalisés</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>30+</h3>
+        <p>Clients satisfaits</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>3+</h3>
+        <p>Années d'expérience</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>100%</h3>
+        <p>Design Responsive</p>
+      </div>
+
+    </div>
+
+  </section>
+  
+
+  <!-- CTA -->
+
+  <section>
+
+    <div class="cta">
+
+      <h2>Besoin d’un site professionnel ?</h2>
+
+      <p>
+        Je crée des sites modernes, rapides et élégants
+        adaptés aux entreprises, portfolios, boutiques et startups.
+      </p>
+
+      <a href="contact.html">Travaillons ensemble</a>
+
+    </div>
+
+  
+        <h3 style="color:#0fd8fb;"> N'attendez plus,  faites le premier pas pour votre succés en ligne!
+
+       </h3>
+        <h3 style="color:#0fd8fb;">
+           📡 Restez présent en ligne
+            </h3>
+            <h3 style="color:#0fd8fb;">
+              📌  Ameliorez et augmentez votre visibilité en ligne
+                </h3>
+                 <h3 style="color:#0fd8fb;">
+                  📌  présentez vos produit et services
+                    </h3>
+                     <h3 style="color:#0fd8fb;">
+                  📌  Raprochez-vous de vos potentiels clients
+                    </h3>
+                     <h3 style="color:#0fd8fb;">
+                       📌 Commendez votre site Web professionnel dés aujourd'huit et soyez livré dans les 72h qui suivent
+                        </h3>
+                         <h3 style="color:#0fd8fb;">
+                     📱   Sam  Dev , Votre Partenaire idéal pour votre succés en ligne🧑‍💻
+
+  </h3>
+       
+    <section class="hero">
+
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="c:\xampp\htdocs\samdev\Image\aeacf4c9-c85e-4013-b374-e75cfb0aeed3 (1).mp4" type="video/MP4">
+      </video>
+
+      <div class="content">
+        <h1>SAM/DEV</h1>
+        <marquee direction="rith"><h3>Plus qu'un développeur, une vision.</h3></marquee>
+
+      </div>
+    </section>
+        <!-- Section Pub / Contenu additionnel -->
+        <section class="section bg-gray-100 dark:bg-gray-800">
+            <div class="container">
+                <div class="grid grid-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-3">💻 Qui est Sam/Dev web ?</h3>
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                            <li>🧑‍💻 Développeur web passionné, je transforme des idées en expériences digitales moderne</li>
+                            <li>✓ Je suis passioné par la technologie et la création digitale</li>
+                            <li>✓ Fondateur de sam'Evangile,j'utilise le digital comme un outil</li>
+                            <li> pour trasmettre la foi et la creativité.</li>
+                            <li>✓ Création de site web , design moderne💻 </li>
+                            <li>✓ application mobile📲 </li>
+                            <li>✓ projets pour des artistes🎵</li>
+                        </ul>
+                    </div>
+                    
+                    
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <p>Email : ilungasamuel919@gmail.com</p>
+
+  
+    <div class="buttons">
+        <a href="c:\Users\HP\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\BDE227F0AF038F72C7F6C9A56975FD3E417D26D2\transfers\2026-20\WhatsApp Image 2026-05-15 at 09.26.31.jpeg" class="btn btn-primary">
+            WhatsApp
+        </a>
+        
+                        </p>
+                        <button id="install-pwa" class="btn btn-primary hidden">
+                            📲 Mon num: 0808059485
+                        </button>
+                    </div>
+    </div>
+   <h1>Mes Réalisations Professionnelles</h1>
+     <p>
+        Découvrez une sélection de projets modernes réalisés par Sam Dev.
+        Développement web, design professionnel, interfaces dynamiques,
+        expériences utilisateurs puissantes et solutions digitales innovantes.
+      </p>
+</section>
+
+     <div class="logo">   <a href="Accueil.html">Accueil</a></div>
+        <div class="logo"><a href="Compéntances.html">Compéntance</a></div>
+       <div class="logo"> <a href="A propos.html">À propos</a></div>
+        <div class="logo"><a href="project.html">Projets</a></div>
+        <div class="logo"><a href="contact.html">Contact</a></div>
+      </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Sam Dev | Développeur Web Créatif
+  </footer>
+
+</body>
+</html>

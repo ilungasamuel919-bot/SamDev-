@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sam Dev | Portfolio</title>
+
+  <!-- Google Font -->
+   
+  <link rel="c:\xampp\htdocs\samdev\Image\ce50c045-e2ae-4ed9-9c86-63e787342200.jpg">
+     <video autoplay muted loop playsinline class="bg-video">
+        <source src="c:\xampp\htdocs\samdev\Image\aeacf4c9-c85e-4013-b374-e75cfb0aeed3 (1).mp4" width="5" type="video/MP4">
+      </video>
+
+  <link href="c:\xampp\htdocs\samdev\Image\ce50c045-e2ae-4ed9-9c86-63e787342200.jpg" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* VIDEO BACKGROUND */
+
+    .hero{
+      position:relative;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+    }
+
+    .hero video{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      min-width:100%;
+      min-height:100%;
+      object-fit:cover;
+      z-index:-2;
+    }
+
+    .overlay{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.65);
+      z-index:-1;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.2);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+      color:#00f0ff;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00f0ff;
+    }
+
+    /* HERO CONTENT */
+
+    .hero-content{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      font-weight:800;
+      line-height:1.1;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .hero-content h1 span{
+      color:#00f0ff;
+    }
+
+    .hero-content p{
+      margin-top:20px;
+      max-width:700px;
+      font-size:18px;
+      color:#d1d1d1;
+      animation:fadeUp 2s ease;
+    }
+
+    .btns{
+      margin-top:40px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border-radius:50px;
+      border:none;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+    }
+
+    .btn-primary{
+      background:#00f0ff;
+      color:#000;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px #00f0ff;
+    }
+
+    .btn-dark{
+      border:2px solid #00f0ff;
+      color:#00f0ff;
+      background:transparent;
+    }
+
+    .btn-dark:hover{
+      background:#00f0ff;
+      color:#000;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      font-size:45px;
+      margin-bottom:50px;
+      text-align:center;
+      color:#00f0ff;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#11182f;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(0,240,255,0.3);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#00f0ff;
+    }
+
+    .card-content p{
+      color:#cfcfcf;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    /* VIDEO SECTION */
+
+    .video-section{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .video-box{
+      background:#11182f;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .video-box video{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .video-box h3{
+      padding:20px;
+      color:#00f0ff;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      margin-top:20px;
+      color:#ccc;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#02040f;
+      color:#aaa;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        padding:20px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .hero-content p{
+        font-size:15px;
+      }
+
+      .title{
+        font-size:35px;
+      }
+    }
+    h1{
+   font-size: 80px;
+   font-family: Arial;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+   
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+
+.hero{
+   position: relative;
+   height: 100vh;
+   overflow: hidden;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.bg-video{
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   z-index: -1;
+}
+
+.content{
+   color: rgb(11, 229, 241);
+   text-align: center;
+   z-index: 1;
+}
+
+h1{
+   font-size: 80px;
+   font-family: Arial;
+}
+
+p{
+   font-size: 25px;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+.imgo{
+      opacity: 0.3;
+ transition: 0.3s;
+ }    
+ .img:hover{
+    opacity: 1;
+  }   
+  
+h1{
+   font-size: 80px;
+   font-family: Arial;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+   
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+
+.hero{
+   position: relative;
+   height: 100vh;
+   overflow: hidden;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.bg-video{
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   z-index: -1;
+}
+
+.content{
+   color: rgb(11, 229, 241);
+   text-align: center;
+   z-index: 1;
+}
+
+h1{
+   font-size: 80px;
+   font-family: Arial;
+}
+
+p{
+   font-size: 200px;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+.imgo{
+      opacity: 0.3;
+ transition: 0.3s;
+ }    
+ .img:hover{
+    opacity: 1;
+  }   
+  
+h1{
+   font-size: 200px;
+   font-family: Arial;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+   
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+
+.hero{
+   position: relative;
+   height: 100vh;
+   overflow: hidden;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.bg-video{
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   z-index: -1;
+}
+
+.content{
+   color: rgb(11, 229, 241);
+   text-align: center;
+   z-index: 1;
+}
+
+h1{
+   font-size: 80px;
+   font-family: Arial;
+}
+
+p{
+   font-size: 25px;
+}
+
+.bg-video{
+   transform: scale(0.8);
+}
+
+.bg-video{
+   animation: rotate 6s infinite alternate;
+}
+
+@keyframes rotate{
+   from{
+      transform: rotate(-1deg);
+   }
+
+   to{
+      transform: rotate(1deg);
+   }
+}
+.imgo{
+      opacity: 0.3;
+ transition: 0.3s;
+ }    
+ .img:hover{
+    opacity: 1;
+  }   
+  
+/* BOX */
+.box{
+    background:rgb(7, 20, 71);
+    width:350px;
+    margin:auto;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,0,0,0.3);
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(6, 240, 6, 0.8);
+}
+
+/* TITRE */
+h2{
+    color:rgb(230, 229, 237);
+    font-size:14px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+/* IMAGE */
+.photo{
+    width:px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid rgb(11, 11, 247);
+
+    animation:float 4s ease-in-out infinite;
+
+    transition:0.5s;
+}
+
+/* EFFET HOVER */
+.photo:hover{
+    transform:scale(1.1) rotate(5deg);
+    box-shadow:0 0 40px rgb(231, 240, 231);
+}
+
+/* TEXTE */
+p{
+    margin-top:10px;
+    color:#e9f1f1;
+    line-height:1.6;
+}
+
+
+  </style>
+</head>
+<body>
+
+
+  <!-- HERO -->
+   
+  <div class="hero">
+
+    <!-- VIDEO -->
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+      <source src="https://cdn.coverr.co/videos/coverr-programming-on-a-laptop-1564051979251?download=1080p" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+    
+ <!-- BUTTON -->
+
+    <div class="menu-btn" id="menuBtn">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+    
+<!-- NAVBAR -->
+
+<nav>
+ <div class="logo">SAM DEV</div>
+
+
+ <div class="menu">
+
+      >  <a href="Accueil.html">Accueil</a>
+        > <a href="Compéntances.html">Compéntance</a>
+       ><a href="A propos.html">À propos</a>
+        > <a href="project.html">Projets</a>
+     >   <a href="contact.html">Contact</a>
+        
+      </div>
+  </div>
+  
+<h2> N'attendez plus,  faites le premier pas pour votre succés en ligne!</h2>
+       </h3>
+       
+    <img src="c:\xampp\htdocs\samdev\Image\b39174af-92bd-4ab7-8e26-dbc15b8258cc.jpg" width="300" class="photo">
+             <div class="box">
+              
+
+<h2>Sam Dev</h2>
+    
+
+    
+
+<h2>   Développeur web spécialisé dans la création de sites modernes. </h2> 
+      <h2>  J’aide les particuliers, artistes et entreprises à avoir</h2>
+
+      <h2> une présence digitale forte et professionnelle.</h2>
+  
+
+        <h2>Développeur web spécialisé dans la création de sites modernes.<h2>  
+       <h2> J’aide les particuliers, artistes et entreprises à avoir </h2>
+       <h2> une présence digitale forte et professionnelle.
+       </h2>
+
+</div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="title">Mes Services</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\642771526_4324414657814775_8651326567100494935_n.jpg" alt="">
+        <div class="card-content">
+          <h3>Création de Sites</h3>
+          <p>
+            Création de sites vitrines modernes avec animations premium et design professionnel.
+          </p>
+        </div>
+      </div>
+             
+          
+                   
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\KVIV1374.PNG" alt="">
+        <div class="card-content">
+          <h3>Développement Web</h3>
+          <p>
+            Développement HTML, CSS, JavaScript et interfaces responsives pour mobile.
+          </p>
+        </div>
+      </div>
+      
+<div class="visiteur">
+
+<img id="photoVisiteur">
+
+<h2 id="nomVisiteur"></h2>
+
+<p id="emailVisiteur"></p>
+
+</div>
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\télécharger.jpg" alt="">
+        <div class="card-content">
+          <h3>UI / UX Design</h3>
+          <p>
+            Création d’interfaces futuristes avec une expérience utilisateur fluide.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+ <div class="visiteur">
+            <img id="photovisiteur" width="70">
+            <h3 id="nomVisiteur"></h3>
+           </div> 
+           <script>document.getElement("nomVisiteur").innerTExt =
+            localStorage.getItem("nomVisiteur");
+
+            document.getElementById("photoVisiteur").src =
+            localStorage.getItem("photoVisiteur");
+           </script>
+  <!-- PROJECTS -->
+  <section id="projects">
+    
+<div class="btns">
+        <a href="Project.html" class="btn btn-primary">Voir mes projets</a>
+        
+      </div>
+    <div class="cards">
+
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\ce50c045-e2ae-4ed9-9c86-63e787342200.jpg" alt="">
+        <div class="card-content">
+          <h3>Site Business</h3>
+          <p>
+            Plateforme moderne pour entreprises avec dashboard et gestion avancée.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\MIPAC MINISTRY.jpeg" alt="">
+        <div class="card-content">
+          <h3>Portfolio Premium</h3>
+          <p>
+            Portfolio professionnel avec animations 3D et effets dynamiques.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="c:\xampp\htdocs\samdev\Image\KVIV1374.PNG" alt="">
+        <div class="card-content">
+          <h3>Application Mobile</h3>
+          <p>
+            Design mobile responsive avec navigation fluide et style TikTok moderne.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+
+  <!-- VIDEOS -->
+  <section id="videos">
+    <h2 class="title">Mes Vidéos</h2>
+
+
+        <h3>Présentation Développement</h3>
+      </div>
+
+      <div class="video-box">
+        <video controls poster="">
+          <source src="c:\xampp\htdocs\samdev\Image\XJCJ4315.MP4" type="video/mp4">
+        </video>
+</section> <img src="Image/télécharger.jpg" width="300" >
+
+        <h3>Création UI Design</h3>
+      </div>
+
+    </div>
+  </section>
+    
+<div class="btns">
+        <a href="Compéntances.html" class="btn btn-primary">Voir mes Compéntances</a>
+        
+      </div>
+        <div class="box">
+            <h2>🎨 Design web</h2>
+            <p>
+                Création d’interfaces propres, attractives et professionnelles pour valoriser
+                votre image en ligne.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>⚡ Performance</h2>
+            <p>
+                Sites rapides, bien structurés et optimisés pour un chargement efficace
+                sur tous les appareils.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>📱 Responsive Design</h2>
+            <p>
+                Tous les sites sont compatibles avec téléphones, tablettes et ordinateurs.
+            </p>
+        </div>
+
+    </div>
+    <marquee direction="right"><h3>Transformer les idées en réalité digital. 💻</h3></marquee>
+<img src="c:\xampp\htdocs\samdev\Image\IMG_6892.JPG" class="photo">
+<img src="c:\xampp\htdocs\samdev\Image\MIPAC MINISTRY.jpeg" class="photo">
+
+<img src="c:\xampp\htdocs\samdev\Image\SMKW7650.PNG" class="photo">
+<img src="c:\xampp\htdocs\samdev\Image\KVIV1374.PNG" class="photo">
+           
+            
+    <section class="hero">
+
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="c:\xampp\htdocs\samdev\Image\aeecbf3c-64f8-482b-8aaa-c35ded6e18d6.mp4" type="video/MP4">
+      </video>
+
+      <div class="content">
+        <h1>SAM/DEV</h1>
+        <marquee direction="rith"><h3>Plus qu'un développeur, une vision.</h3></marquee>
+
+      </div>
+    </section>
+
+        <!-- Section Pub / Contenu additionnel -->
+        <section class="section bg-gray-100 dark:bg-gray-800">
+            <div class="container">
+                <div class="grid grid-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-3">💻 Qui est Sam/Dev web ?</h3>
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                            <li>🧑‍💻 Développeur web passionné, je transforme des idées en expériences digitales moderne</li>
+                            <li>✓ Je suis passioné par la technologie et la création digitale</li>
+                            <li>✓ Fondateur de sam'Evangile,j'utilise le digital comme un outil</li>
+                            <li> pour trasmettre la foi et la creativité.</li>
+                            <li>✓ Création de site web , design moderne💻 </li>
+                            <li>✓ application mobile📲 </li>
+                            <li>✓ projets pour des artistes🎵</li>
+                        </ul>
+                    </div>
+                    <section id="ENTERprise">
+            <h2>Appuiyer ici pour voir ma chaîne👇</h2>
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-3">📱<button class="btn" onclick="scrollToProjects()"> <div><a href="https://whatsapp.com/channel/0029VbC9R8mDzgTEWeCD1x32" target="_blank">Rejoignez ma chaîne WhatsApp !</a> <div></button></h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">
+                    Entrez en Contact avec SamDev pour une expérience optimale.
+                            profitez maintenant !
+                             <section id="cotact">
+            <h2>Contact</h2>
+            <p>🧑‍💻Email : ilungasamuel919@gmail.com</p>
+        </section>
+
+                        </p>
+                      
+                </div>
+            </div>
+        </section>
+    </main>
+     <h3>Résaux sociaux</h3>
+     <img src="Image/CEPLE6599.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+      <img src="Image/EHWXE2574.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+       <img src="Image/ADZTE6739.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+        <img src="Image/IJTSE7554.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+         <img src="Image/JQGFE6697.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+           <img src="Image/PRTIE9732.JPG" width="70" alt="site Samévangile inspiration chrétienne">
+            <img src="c:\xampp\htdocs\samdev\Image\AEUPE0856.JPG" width="50" alt="site Samévangile inspiration chrétienne">
+           <img src="c:\xampp\htdocs\samdev\Image\VZXAE7999.JPG" width="50" alt="site Samévangile inspiration chrétienne">
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+
+    <h2 class="title">Contact</h2>
+
+
+    <div class="btns">
+      <a href="https://wa.me/243000000000" class="btn btn-primary">
+        WhatsApp
+      </a>
+    </div>
+
+  </section>
+
+        <div class="menu">
+
+     <div class="logo">   <a href="Accueil.html">Accueil</a></div>
+        <div class="logo"><a href="Compéntances.html">Compéntance</a></div>
+       <div class="logo"> <a href="A propos.html">À propos</a></div>
+        <div class="logo"><a href="project.html">Projets</a></div>
+        <div class="logo"><a href="contact.html">Contact</a></div>
+      </div>
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.onclick = () => {
+
+    menuBtn.classList.toggle("active");
+    mobileMenu.classList.toggle("active");
+
+}
+
+</script>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Sam Dev | Tous droits réservés.
+  </footer>
+
+</body>
+</html>
